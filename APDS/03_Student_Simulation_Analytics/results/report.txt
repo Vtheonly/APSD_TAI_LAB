@@ -1,20 +1,24 @@
-==============================================
-     COHORT ACADEMIC STATISTICAL REPORT       
-==============================================
-Mean           : 9.69
-Median         : 8.6
-Stdev          : 3.41
-Min average    : 5.64
-Max average    : 15.3
-Mean age       : 23.1
-----------------------------------------------
-STU_001 | Age: 20 | Avg: 15.3
-STU_002 | Age: 22 | Avg: 8.97
-STU_003 | Age: 24 | Avg: 14.57
-STU_004 | Age: 23 | Avg: 8.23
-STU_005 | Age: 26 | Avg: 7.83
-STU_006 | Age: 23 | Avg: 9.68
-STU_007 | Age: 26 | Avg: 5.64
-STU_008 | Age: 23 | Avg: 12.95
-STU_009 | Age: 22 | Avg: 7.0
-STU_010 | Age: 22 | Avg: 6.7
+Student cohort report
+Reference date: 2026-12-08
+Students: 10
+
+Student averages:
+STU_001 | 2006-07-08 | age 20 | grades [16.94, 18.17, 10.78] | average 15.30
+STU_002 | 2004-01-09 | age 22 | grades [9.34, 13.27, 4.29] | average 8.97
+STU_003 | 2002-06-27 | age 24 | grades [18.35, 9.71, 15.66] | average 14.57
+STU_004 | 2003-09-09 | age 23 | grades [19.42, 1.41, 3.87] | average 8.23
+STU_005 | 2000-12-29 | age 25 | grades [8.9, 10.75, 3.83] | average 7.83
+STU_006 | 2003-08-28 | age 23 | grades [4.78, 15.82, 8.45] | average 9.68
+STU_007 | 2000-09-14 | age 26 | grades [8.6, 6.09, 2.22] | average 5.64
+STU_008 | 2003-09-07 | age 23 | grades [13.3, 17.65, 7.89] | average 12.95
+STU_009 | 2004-04-02 | age 22 | grades [4.58, 1.54, 14.89] | average 7.00
+STU_010 | 2004-09-09 | age 22 | grades [0.13, 9.28, 10.7] | average 6.70
+
+Class statistics:
+mean: 9.69
+median: 8.60
+population_stdev: 3.23
+sample_stdev: 3.41
+min_average: 5.64
+max_average: 15.30
+mean_age: 23.00

@@ -1,22 +1,32 @@
-import statistics
+from datetime import date
+from statistics import mean, median, pstdev, stdev
 
-def calculate_age(birthdate, reference_year: int = 2026) -> int:
-    return reference_year - birthdate.year
 
-def enrich_student_data(students: list, reference_year: int = 2026) -> list:
-    for s in students:
-        s["age"] = calculate_age(s["birthdate"], reference_year)
-        s["average"] = round(statistics.mean(s["grades"]), 2)
-    return students
+def calculate_age(birthdate, reference_date=None):
+    """Return completed years, subtracting one if the birthday is still ahead."""
+    today = date.today() if reference_date is None else reference_date
+    if birthdate > today:
+        raise ValueError("Birth date cannot be in the future")
+    birthday_pending = (today.month, today.day) < (birthdate.month, birthdate.day)
+    return today.year - birthdate.year - int(birthday_pending)
 
-def compute_cohort_statistics(students: list) -> dict:
-    averages = [s["average"] for s in students]
-    ages = [s["age"] for s in students]
+
+def enrich_student_data(students, reference_date=None):
+    """Add age and arithmetic mean without changing the original records."""
+    return [dict(student, age=calculate_age(student["birthdate"], reference_date),
+                 average=mean(student["grades"])) for student in students]
+
+
+def compute_cohort_statistics(students):
+    """Compute statistics across the entire generated class, without early rounding."""
+    averages = [student["average"] for student in students]
+    ages = [student["age"] for student in students]
     return {
-        "mean": round(statistics.mean(averages), 2),
-        "median": round(statistics.median(averages), 2),
-        "stdev": round(statistics.stdev(averages), 2),
-        "min_average": round(min(averages), 2),
-        "max_average": round(max(averages), 2),
-        "mean_age": round(statistics.mean(ages), 1)
+        "mean": mean(averages),
+        "median": median(averages),
+        "population_stdev": pstdev(averages),
+        "sample_stdev": stdev(averages) if len(averages) > 1 else None,
+        "min_average": min(averages),
+        "max_average": max(averages),
+        "mean_age": mean(ages)
     }

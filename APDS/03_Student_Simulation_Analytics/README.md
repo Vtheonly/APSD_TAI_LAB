@@ -1,11 +1,3 @@
-# 03 — Student Simulation & Analytics
+# Tutorial 03 — Project 2 (Homework)
 
-Synthetic student cohort generation (seeded), enrichment and cohort statistics with an exported report.
-
-## Contents
-- `students.py` — `generate_students` (seeded birth dates 2000-2006 and grades).
-- `analysis.py` — `enrich_student_data`, `compute_cohort_statistics`.
-- `main.ipynb` — runs the pipeline and writes `results/report.txt`.
-- `results/report.txt` — generated audit report (deterministic, re-created by the notebook).
-
-Both modules are covered by `tests/test_apds_modules.py` at the repository root.
+The required project structure is retained: `main.ipynb`, `students.py`, `analysis.py`, `results/report.txt`. Run the notebook to generate ten students, calculate age using completed years, compute the six requested class statistics (both standard deviation conventions are labeled), and recreate the report. The optional bar plot is not a PDF requirement.
